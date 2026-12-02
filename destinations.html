@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Paradise - Destinations</title>
+    <link rel="icon" href="Images/images-removebg-preview.ico" type="image/ico">
+    <style>
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        iframe {
+            width: 100%;
+            height: 480px;
+            border: 0;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            line-height: 30px;
+        }
+        header{
+            background-color: white;
+            color: #8ba9bd;
+            text-align: center;
+            padding: 20px;
+            font-size: 25px;
+        }
+        header img{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+        header h1{
+            display: inline-block;
+            vertical-align: middle;
+            font-family: ITC ;
+            margin-left:15px;
+        }
+        @font-face {
+            font-family: ITC ;
+            src: url(fonts/Share\ Dong.ttf)
+        }
+        @font-face {
+            font-family: FOOL ;
+            src: url(fonts/Fool\ For\ Love\ -\ TTF.ttf);
+        }
+        @font-face {
+            font-family: COOL ;
+            src: url(fonts/Loop\ Line.otf);
+        }
+        @font-face {
+            font-family: CUL ;
+            src: url(fonts/coolvetica\ rg.ttf);
+        }
+        @font-face {
+            font-family:SECOND;
+            src: url(fonts/KGSecondChancesSketch.ttf);
+        }
+        @font-face {
+            font-family: CAT ;
+            src: url(fonts/Nexa-Heavy.ttf);
+        }
+        /*nav links*/
+        nav{
+            background-color: #c0ddda ;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a{
+            text-decoration: none;
+            color: #3e3630;
+            padding: 10px;
+            font-weight: bold;
+            font-family: FOOL ;
+        }
+        nav a:hover, .intro a:hover{
+            background-color:rgb(119, 161, 186);
+            color: whitesmoke;
+            border-radius: 5px;
+        }
+        /*main*/
+        main{
+            width: 80%;
+            margin: 30px auto;/*top-bottom, horizontally centered*/
+        }
+        section h2{
+            text-align: center;
+            font-family: CUL;
+            color: navy;
+        }
+        /*footer*/
+        footer{
+            background-color: #FFD166 ;
+            color: #3E3630;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        footer a{
+            color: blue;
+        }
+        body{
+            line-height: 30px;
+        }
+        /*Destination*/
+        .popular{
+            width: 30%;
+            margin: 15px;
+            display: inline-block;
+            box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+        }
+        .popular img{
+            width: 100%;
+            height: 200px;
+        }
+        .popular h3, .popular p{
+            margin: 15px;
+            font-family: CAT ;
+        }
+        .popular h3{
+            color: navy;
+        }
+        .search-panel {
+            background-color: #FCF7DF;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 25px auto 0 auto;
+            margin-bottom: 25px;
+           
+            display: grid;
+            /* Reduced the first column from 1.4fr to 0.8fr to make the 'Where to?' input field shorter */
+            grid-template-columns: 0.8fr 1fr 1fr 1fr auto;
+            gap: 2.2rem;
+            align-items: flex-end;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .input-group label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #A79A8A;
+            margin-bottom: 0.3rem;
+            font-family: 'coolvetica rg', Arial, sans-serif;
+        }
+        .input-group input,
+        .input-group select {
+            background-color: #c0ddda ;
+            border: none;
+            padding: 0 0.8rem;
+            border-radius: 6px;
+            color: #3E3630;
+            font-size: 0.85rem;
+            outline: none;
+            width: 100%;
+            height: 36px;
+        }
+        .input-group input::placeholder {
+            color: #f1f1f1;
+        }
+        .search-btn {
+            background-color: #775537 ;
+            color: #f1f1f1;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            height: 36px;
+            white-space: nowrap;
+            font-family: 'coolvetica rg', Arial, sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.1s ease, color 0.1s ease;
+        }
+        .search-btn:hover {
+            background-color: #c0ddda ;
+        }
+        @media (max-width: 950px) {
+            .search-panel {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            .search-btn {
+                width: 100%;
+            }
+        }
+        /* Unique styling for the large square offers button */
+        .offer-btn {
+            background-color: #c0ddda ; /* Dark Espresso */
+            color: #FCF7DF;            /* Cream text */
+            text-decoration: none;
+            font-family: 'coolvetica rg', Arial, sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+           
+            /* Makes it a perfectly balanced large square block */
+            width: 180px;
+            height: 180px;
+            padding: 20px;
+            border-radius: 16px;
+            vertical-align:top;
+            margin-top: 15px;    
+           
+            /* Centers multi-line text perfectly inside the square box */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+           
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+        }
+ 
+       
+ 
+        /* Hover style state */
+        .offer-btn:hover {
+            background-color: #4e443d;
+            transform: translateY(-2px); /* Slight lift effect on hover */
+        }
+ 
+     
+ 
+    </style>
+</head>
+<body>
+ 
+    <nav>
+        <p></p>
+    </nav>
+    <!--header-->
+    <header>
+        <img src="Images/express.jpg"Logo">
+        <h1>Destinations;</h1>
+    </header>
+   
+    <!--Navigation-->
+    <nav>
+        <a href="Ocean Paradise.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Trip Packages</a>
+        <a href="service.html">Service Center</a>
+        <a href="about_us.html">About Us</a>
+    </nav>
+ 
+    <div class="search-panel">
+    <div class="input-group">
+        <label>Where to?</label>
+        <input type="text" placeholder="e.g. Ngwe Saung, Ngapali">
+    </div>
+   
+    <div class="input-group">
+        <label>Transportation</label>
+        <select>
+            <option>EV Van</option>
+            <option>Express Highway Bus</option>
+        </select>
+    </div>
+   
+    <div class="input-group">
+        <label>Duration</label>
+        <select>
+            <option>Weekend Getaway</option>
+            <option>1-Week Holiday</option>
+            <option>Day Trip</option>
+        </select>
+    </div>
+   
+    <div class="input-group">
+        <label>Travel Companion</label>
+        <select>
+            <option>Solo Traveler</option>
+            <option>Family Trip</option>
+            <option>Friend Group</option>
+        </select>
+    </div>
+   
+    <a href="#popular-destinations-grid" class="search-btn">Explore Now!</a>
+</div>
+ 
+    <!--Travel Tips-->
+        <section class="tips">
+ 
+            <!--Destinations-->
+        <section class="destinations">
+            <h2 id="popular-destinations-grid" style="text-align: center; font-family: CAT ; color: navy;">Beaches That 'Ocean Paradise' Can Provide: </h2>
+ 
+            <article class="popular">
+        <img src="Images/ngwe saung.jpg" alt="Ngwe Saung">
+ 
+            <h2>⤷ Ngwe Saung</h2>
+                <p>Ngwe Saung features an extensive, peaceful stretch of silvery-white sand along the pristine coast. Known for its relaxed resort atmosphere and quiet tropical scenery. If you're a spot to relax, this is the place!</p>
+            </article>
+           
+            <article class="popular">
+        <img src="Images/chaung thar.jpg" alt="Chaung Thar">
+ 
+            <h2>⤷ Chaung Thar</h2>
+                <p>Chaung Thar is a vibrant, budget-friendly destination filled with lively local culture and fresh seafood stalls. Frequented by weekend travelers, it features a unique limestone-boulder beachfront pagoda.</p>
+            </article>
+ 
+            <article class="popular">
+        <img src="Images/ngapali.jpg" alt="Ngapali">
+ 
+            <h2>⤷ Ngapali</h2>
+                <p>Ngapali is Myanmar's premier luxury coastal destination, boasting pristine soft white sands and crystal-clear turquoise waters. Famous for upscale resorts and premium seaside dining.</p>
+            </article>
+ 
+            <article class="popular">
+        <img src="Images/maung magan.jpg" alt="Maung Magan">
+ 
+            <h2>⤷ Maung Magan </h2>
+                <p>Maungmagan is a historic, laid-back coastal retreat featuring a wide sandy shoreline and beautiful sunset views. Frequented by local residents, it offers authentic seafood dining and relaxed beachfront bars near Dawei city.</p>
+            </article>
+ 
+            <article class="popular">
+        <img src="Images/images (5).jpg" alt="Nyaung Oo Phee Island">
+ 
+            <h2>⤷ Nyaung Oo Phee Island </h2>
+                <p>Ngapali is Myanmar's premier luxury coastal destination, boasting pristine soft white sands and crystal-clear turquoise waters. Famous for upscale resorts and premium seaside dining. But be prepared for the prices that costs an arm and a leg!</p>
+            </article>
+ 
+        <a href="packages.html" class="offer-btn"> &rightarrow; Explore More On Our Offers! &rightarrow;</a>
+ 
+        <h2 style="text-align: center; font-family: CAT ; color: navy; padding: 10px;">Location Of The Beaches: </h2>
+ 
+    <!-- Responsive Map Container -->
+    <div class="map-container">
+        <!-- Replace the URL below with your actual Google My Maps embed URL -->
+        <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1DA4Ka3I_X8L8OLpZ9L8pWw4pwC94alY&ehbc=2E312F" width="640" height="480"></iframe>
+    </div>
+ 
+    <!--Footer-->
+    <footer>
+    <p> ✈︎ Ocean Paradise ✈︎ </p>
+    <p> ✉︎ Contact: <a href="https://www.gmail/com">TBOMagency@gmail.com</a></p>
+    <p> ❏ Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+   
+</body>
+</html>

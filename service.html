@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Paradise- Destinations</title>
+    <link rel="icon" href="Images/images-removebg-preview.ico" type="image/ico">
+    <style>
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        iframe {
+            width: 100%;
+            height: 480px;
+            border: 0;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            line-height: 30px;
+        }
+        header{
+            background-color: white;
+            color: #8ba9bd;
+            text-align: center;
+            padding: 20px;
+            font-size: 25px;
+        }
+        header img{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+        header h1{
+            display: inline-block;
+            vertical-align: middle;
+            font-family: ITC ;
+            margin-left:15px;
+        }
+        @font-face {
+            font-family: ITC ;
+            src: url(fonts/Share\ Dong.ttf)
+        }
+        @font-face {
+            font-family: FOOL ;
+            src: url(fonts/Fool\ For\ Love\ -\ TTF.ttf);
+        }
+        @font-face {
+            font-family: COOL ;
+            src: url(fonts/Nexa-Heavy.ttf);
+        }
+        @font-face {
+            font-family: CUL ;
+            src: url(fonts/coolvetica\ rg.ttf);
+        }
+        @font-face {
+            font-family: NEV;
+            src: url(Fonts;/Nexa-ExtraLight.ttf);
+        }
+        /*nav links*/
+        nav{
+            background-color: #c0ddda ;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a{
+            text-decoration: none;
+            color: #3e3630;
+            padding: 10px;
+            font-weight: bold;
+            font-family: FOOL ;
+        }
+        nav a:hover, .intro a:hover{
+            background-color:rgb(119, 161, 186);
+            color: whitesmoke;
+            border-radius: 5px;
+        }
+        /*main*/
+        main{
+            width: 80%;
+            margin: 30px auto;/*top-bottom, horizontally centered*/
+        }
+        /*footer*/
+        footer{
+            background-color: #FFD166 ;
+            color: #3E3630;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        footer a{
+            color: blue;
+        }
+        body{
+            line-height: 30px;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 950px) {
+            .page-layout { flex-direction: column; }
+            nav { width: 100%; min-width: 100%; position: relative; top: 0; }
+            .support-container { grid-template-columns: 1fr; }
+        }
+        /* --- Section Titles --- */
+        .section-title {
+            text-align: center;
+            font-family: COOL;
+            color: rgb(37, 136, 190);
+            margin: 20px 0 10px 0;
+            font-size: 2rem;
+            padding-bottom: 10px;
+            padding-top: 5px;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-family: CUL;
+            color: #A79A8A;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+ 
+        /* --- 1. Help Hub Category Cards Layout --- */
+        .help-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .help-card {
+            background-color: #FCF7DF; /* Cream backing */
+            border: 1px solid rgba(167, 154, 138, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease;
+        }
+        .help-card:hover {
+            transform: translateY(-3px);
+        }
+        .help-card span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .help-card h3 {
+            font-family: COOL ;
+            color: #775537 ;
+            margin-bottom: 8px;
+        }
+        .help-card p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.4;
+            font-family: CUL;
+        }
+ 
+    </style>
+</head>
+<body>
+   
+    <nav>
+        <p></p>
+    </nav>
+ 
+    <!--header-->
+    <header>
+        <img src="Images/express.jpg" Logo>
+        <h1>Service Center;</h1>
+    </header>
+ 
+    <!--Navigation-->
+    <nav>
+        <a href="Ocean Paradise.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Trip Packages</a>
+        <a href="service.html">Service Center</a>
+        <a href="about_us.html">About Us</a>
+    </nav>
+ 
+    <!-- Main Workspace Panels (Right Side) -->
+        <main>
+           
+            <h2 class="section-title">How can we help you today?</h2>
+            <p class="section-subtitle">Find schedules, manage your coastal shuttle tickets, or reach out to our support agents.</p>
+ 
+            <!-- 1. Top Category Cards Grid -->
+            <div class="help-grid">
+                <div class="help-card">
+                    <span>🎫</span>
+                    <h3>My Bookings</h3>
+                    <p>Change your departure dates, seat selection, or view active highway coach tickets.</p>
+                </div>
+                <div class="help-card">
+                    <span>🚌</span>
+                    <h3>Van Schedules</h3>
+                    <p>Track real-time arrival and departure timings for express EV vans leaving Yangon.</p>
+                </div>
+                <div class="help-card">
+                    <span>🧳</span>
+                    <h3>Baggage Info</h3>
+                    <p>Review allowed sizing and weight guidelines for beach gear, coolers, and luggage packs.</p>
+                </div>
+            </div>
+ 
+            <h2 class="section-title">Our Offices That Are Currently Avaliable;</h2>
+ 
+    <!-- Responsive Map Container -->
+    <div class="map-container">
+        <!-- Replace the URL below with your actual Google My Maps embed URL -->
+        <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1OcH6Mr5o_j4mLOszw_3p4YNRn0-C32I&ehbc=2E312F" width="640" height="480"></iframe>
+    </div>
+ 
+    </main>
+   
+        </div>
+ 
+    <!--Footer-->
+    <footer>
+    <p> ✈︎ Ocean Paradise ✈︎ </p>
+    <p> ✉︎ Contact: <a href="https://www.gmail/com">TBOMagency@gmail.com</a></p>
+    <p> ❏ Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

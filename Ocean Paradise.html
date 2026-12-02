@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Paradise</title>
+    <link rel="icon" href="Images/images-removebg-preview.ico" type="image/ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            line-height: 30px;
+        }
+
+        header {
+            background-color: white;
+            color: #8ba9bd;
+            text-align: center;
+            padding: 20px;
+            font-size: 25px;
+        }
+
+        header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+
+        header h1 {
+            display: inline-block;
+            vertical-align: middle;
+            font-family: ITC;
+            margin-left: 15px;
+        }
+
+        @font-face {
+            font-family: ITC;
+            src: url(fonts/Share\ Dong.ttf)
+        }
+
+        @font-face {
+            font-family: FOOL;
+            src: url(fonts/Fool\ For\ Love\ -\ TTF.ttf);
+        }
+
+        @font-face {
+            font-family: COOL;
+            src: url(fonts/Loop\ Line.otf);
+        }
+
+        @font-face {
+            font-family: CUL;
+            src: url(fonts/coolvetica\ rg.ttf);
+        }
+
+        @font-face {
+            font-family: SECOND;
+            src: url(fonts/KGSecondChancesSketch.ttf);
+        }
+
+        @font-face {
+            font-family: NEV;
+            src: url(fonts/Nexa-Heavy.ttf);
+        }
+        @font-face {
+            font-family: NEXA;
+            src: url(fonts/Nexa-ExtraLight.ttf);
+        }
+
+        /*nav links*/
+        nav {
+            background-color: #c0ddda;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3e3630;
+            padding: 10px;
+            font-weight: bold;
+            font-family: FOOL;
+        }
+
+        nav a:hover,
+        .intro a:hover {
+            background-color: rgb(119, 161, 186);
+            color: whitesmoke;
+            border-radius: 5px;
+        }
+
+        /*main*/
+        main {
+            width: 80%;
+            margin: 30px auto;
+            /*top-bottom, horizontally centered*/
+        }
+
+        section h1 {
+            color: rgb(37, 136, 190);
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: COOL;
+        }
+
+        .intro {
+            background: linear-gradient(to bottom, #f1f1f1, #c0ddda);
+            padding: 40px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: center;
+            text-align: justify;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            font-family: NEV;
+        }
+
+        .intro h1 {
+            color: rgb(37, 136, 190);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        /* Add an image tag inside your HTML intro block with this class */
+        .intro-image {
+            width: 190%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /*footer*/
+        footer {
+            background-color: #FFD166;
+            color: #3E3630;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a{
+            color: blue;
+            font-family: NEXA;
+        }
+
+        /*Destination*/
+        .popular {
+            width: 30%;
+            margin: 15px;
+            display: inline-block;
+            box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .popular img {
+            width: 100%;
+            height: 200px;
+        }
+
+        .popular h3,
+        .popular p {
+            margin: 15px;
+            font-family: CUL;
+
+        }
+
+        .popular h3 {
+            color: rgb(0, 64, 128);
+        }
+
+        /*Travel Tips*/
+        .tips {
+            background-color: aliceblue;
+            border-left: 7px solid darkslateblue;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        section {
+            margin-top: 30px;
+        }
+
+        .popular a {
+            font-family: SECOND;
+            text-decoration: none;
+            color: navy;
+            padding: 20px;
+            margin: auto;
+            font-size: 23px;
+        }
+
+        /* This sets up the pop-up box styling */
+        .cookie-popup-box {
+            position: fixed;
+            bottom: -200px;
+            /* Starts hidden below the visible screen edge */
+            right: 25px;
+            background-color: #FFFDF3;
+            /* Clean Sunlit Cream */
+            border: 2px solid #FFD166;
+            /* Sunny Gold Border */
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 320px;
+            box-shadow: 0 8px 24px rgba(29, 42, 68, 0.15);
+            z-index: 100000;
+            /* Forces it to float safely over maps and sidebars */
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            /* Smooth Entrance Animation */
+            animation: slideUpPopup 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 1s;
+            /* Waits 1 second after the page loads to pop up! */
+        }
+
+        /* The animation rule that triggers the slide-up pop effect */
+        @keyframes slideUpPopup {
+            to {
+                bottom: 25px;
+                /* Slides up smoothly into position */
+            }
+        }
+
+        .cookie-popup-box p {
+            font-size: 0.85rem;
+            color: #1D2A44;
+            /* Midnight Blue */
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .cookie-btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cookie-action-btn {
+            flex: 1;
+            border: none;
+            padding: 8px 0;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* 'Yes' Button Styles */
+        .cookie-action-btn.accept {
+            background-color: #FF6B6B;
+            /* Coral Pink */
+            color: #FFFDF3;
+        }
+
+        .cookie-action-btn.accept:hover {
+            background-color: #EE5253;
+        }
+
+        /* 'No' Button Styles */
+        .cookie-action-btn.decline {
+            background-color: #C7D3DB;
+            /* Muted Blue */
+            color: #1D2A44;
+        }
+
+        .cookie-action-btn.decline:hover {
+            background-color: #b2c2cc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <p></p>
+    </nav>
+
+    <!--header-->
+    <header>
+        <img src="Images/express.jpg" Logo>
+        <h1>Ocean Paradise</h1>
+    </header>
+
+    <!--Navigation-->
+    <nav>
+        <a href="Ocean Paradise.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Trip Packages</a>
+        <a href="service.html">Service Center</a>
+        <a href="about_us.html">About Us</a>
+    </nav>
+
+    <!--Main Content-->
+    <main>
+
+        <!--Intro Section-->
+        <section class="intro">
+            <img src="images/Untitled-design-25.png" alt="Photo" class="intro-image">
+            <h1>Your trip is ours to provide</h1>
+            <p>We love to travel and we love to share. A genuine passion for cycling fueled our inception and now this
+                passion continues to fuel our vision. We believe that travel should be more than business, it should be
+                a way of life. For us, travel is not indulging, it is engaging with people, cultures, and destinations
+                that are foreign to our own. <br> The opportunity to explore and discover should be available to more
+                than just a few. We offer quality and economy and our partners are as passionate as we are. They know
+                their own backyards and love to walk you through them. As a marketplace, we can offer many choices, to
+                many different types of travelers, to many destinations, and we stand by each and every one.</p><br>
+
+        </section>
+
+        <!--Travel Tips-->
+        <section class="tips">
+            <!--Destinations-->
+            <section class="destinations">
+                <h2
+                    style="text-align: center; color: #FCF7DF; background-color: #8ba9bd; width: 100%; font-family: NEV;">
+                    Famous Tourist Spots;</h2>
+                <article class="popular">
+                    <img src="Images/ngwe saung.jpg" alt="Ngwe Saung">
+
+                    <a href="destinations.html"> ⤷ Ngwe Saung</a>
+                    <p>Ngwe Saung features an extensive, peaceful stretch of silvery-white sand along the pristine
+                        coast. Known for its relaxed resort atmosphere and quiet tropical scenery. The perfect place for
+                        relaxation when you're stressed.</p>
+                </article>
+
+                <article class="popular">
+                    <img src="Images/chaung thar.jpg" alt="Chaung Thar">
+
+                    <a href="destinations.html"> ⤷ Chaung Thar</a>
+                    <p>Chaung Thar is a vibrant, budget-friendly destination filled with lively local culture and fresh
+                        seafood stalls. Frequented by weekend travelers, it features a unique limestone-boulder
+                        beachfront pagoda.</p>
+                </article>
+
+                <article class="popular">
+                    <img src="Images/Schönster-Strand-Myanmar.webp" alt="Ngapali">
+
+                    <a href="destinations.html"> ⤷ Ngapali</a>
+                    <p>Ngapali is Myanmar's premier luxury coastal destination, boasting pristine soft white sands and
+                        crystal-clear turquoise waters. With the waves hitting the shore at sunset. Famous for upscale
+                        resorts and premium seaside dining.</p>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <!--Footer-->
+    <footer>
+        <p> ✈︎ Ocean Paradise ✈︎ </p>
+        <p> ✉︎ Contact: <a href="https://www.gmail/com">OceanParadise2026agency@gmail.com</a></p>
+        <p> ❏ Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+
+    <!-- The Popup Visual Code Elements -->
+    <div class="cookie-popup-box" id="myCookieBanner">
+        <p>🍪 We use cookies to improve your booking experience for EV Vans and beach trips. Do you accept?</p>
+        <div class="cookie-btn-group">
+            <button class="cookie-action-btn accept" id="cookieYesBtn">Yes</button>
+            <button class="cookie-action-btn decline" id="cookieNoBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Simple script wrapper to guarantee the buttons remove the window on click -->
+    <script>
+        // Targets the 'Yes' button and tells it to hide the pop-up when clicked
+        document.getElementById("cookieYesBtn").onclick = function () {
+            document.getElementById("myCookieBanner").style.display = "none";
+        };
+
+        // Targets the 'No' button and tells it to hide the pop-up when clicked
+        document.getElementById("cookieNoBtn").onclick = function () {
+            document.getElementById("myCookieBanner").style.display = "none";
+        };
+    </script>
+
+
+</body>
+
+</html>

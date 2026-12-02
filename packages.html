@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Paradise - Destinations</title>
+    <link rel="icon" href="Images/images-removebg-preview.ico" type="image/ico">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            line-height: 30px;
+        }
+        header{
+            background-color: white;
+            color: #8ba9bd;
+            text-align: center;
+            padding: 20px;
+            font-size: 25px;
+        }
+        header img{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+        header h1{
+            display: inline-block;
+            vertical-align: middle;
+            font-family: ITC ;
+            margin-left:15px;
+        }
+        @font-face {
+            font-family: ITC ;
+            src: url(fonts/Share\ Dong.ttf)
+        }
+        @font-face {
+            font-family: FOOL ;
+            src: url(fonts/Fool\ For\ Love\ -\ TTF.ttf);
+        }
+        @font-face {
+            font-family: COOL ;
+            src: url(fonts/Nexa-Heavy.ttf);
+        }
+        @font-face {
+            font-family: CUL ;
+            src: url(fonts/coolvetica\ rg.ttf);
+        }
+        @font-face {
+            font-family: NEV;
+            src:url(fonts/Nexa-ExtraLight.ttf)
+        }
+        /*nav links*/
+        nav{
+            background-color: #c0ddda ;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a{
+            text-decoration: none;
+            color: #3e3630;
+            padding: 10px;
+            font-weight: bold;
+            font-family: FOOL ;
+        }
+        nav a:hover, .intro a:hover{
+            background-color:rgb(119, 161, 186);
+            color: whitesmoke;
+            border-radius: 5px;
+        }
+        /*main*/
+        main{
+            width: 80%;
+            margin: 30px auto;/*top-bottom, horizontally centered*/
+        }
+        section h1{
+            color: rgb(37, 136, 190);
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: COOL ;
+        }
+        .intro{
+            background: linear-gradient(to bottom, #f1f1f1, #c0ddda );
+            color: rgb(80, 79, 79);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 10px;
+            font-family: CUL ;
+        }
+        .intro a{
+            background-color: #A79A8A;
+            text-decoration: none;
+            border-radius: 5px;
+            color: paleturquoise;
+            padding: 10px;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            line-height: 30px;
+        }
+        @media (max-width: 900px) {
+            .page-layout { flex-direction: column; }
+            nav { width: 100%; min-width: 100%; position: relative; top: 0; }
+            .pkg-card { width: 100%; }
+            .addons-box { grid-template-columns: 1fr; }
+        }
+        /* --- Styled Section Headings --- */
+        .section-title {
+            text-align: center;
+            font-family: COOL;
+            color: rgb(37, 136, 190);
+            margin: 20px 0;
+            font-size: 2rem;
+        }
+        .promo-banner {
+            background: linear-gradient(135deg, #3E3630, #4e443d);
+            color: #fbe29d;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 6px solid rgb(232, 232, 171);
+            font-family: CUL;
+        }
+        .promo-banner h4 {
+            color: rgb(232, 232, 171);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+ 
+        /* --- Premium Standard Package Grid (Top 3) --- */
+        .packages-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+        .pkg-card {
+            background-color: #f1f1f1; /* Cream base color */
+            border: 1px solid rgba(167, 154, 138, 0.3);
+            border-radius: 16px;
+            width: 31%;
+            min-width: 280px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+        .pkg-card:hover {
+            transform: translateY(-5px);
+        }
+        .pkg-card h3 {
+            font-family: CUL;
+            color: navy;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        .pkg-duration {
+            font-family: CAT;
+            color: #A79A8A; /* Taupe text */
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .pkg-card ul {
+            list-style-type: "• ";
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-family: CAT;
+            color: #3E3630;
+        }
+        .pkg-card li {
+            margin-bottom: 8px;
+        }
+        .pkg-price {
+            font-family: CUL;
+            font-size: 1.4rem;
+            color: #3E3630;
+            font-weight: bold;
+            border-top: 1px dashed rgba(62, 54, 48, 0.2);
+            padding-top: 15px;
+            margin-top: auto;
+        }
+ 
+        /* --- Special Custom "Package Time" Rows (Chaung Thar & Ngwe Saung) --- */
+        .mega-package-section {
+            background-color: #c0ddda ;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .mega-title {
+            font-family: COOL;
+            color: navy;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 0, 128, 0.1);
+            padding-bottom: 5px;
+        }
+        .sub-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .sub-card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .sub-card h4 {
+            font-family: CUL;
+            color: rgb(37, 136, 190);
+            margin-bottom: 8px;
+        }
+        .sub-card p {
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.4;
+        }
+       
+        /* Add-ons and Extras Dashboard layouts */
+        .addons-box {
+            background-color: #fbe29d ;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .addon-item h5 {
+            font-family: CUL;
+            color: #3E3630;
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+        .addon-item p {
+            font-size: 0.9rem;
+            color: #666;
+            font-family: NEV;
+        }
+        /*footer*/
+        footer{
+            background-color: #FFD166 ;
+            color: #3E3630;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-family: CUL;
+        }
+        footer a{
+            color: blue;
+            font-family: NEV;
+        }
+ 
+    </style>
+</head>
+<body>
+ 
+    <nav>
+        <p></p>
+    </nav>
+ 
+    <!--header-->
+    <header>
+        <img src="Images/express.jpg"Logo">
+        <h1>Travel Packages;</h1>
+    </header>
+   
+    <!--Navigation-->
+    <nav>
+        <a href="Ocean Paradise.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Trip Packages</a>
+        <a href="service.html">Service Center</a>
+        <a href="about_us.html">About Us</a>
+    </nav>
+ 
+    <!--Main Content-->
+    <main>
+        <!--Intro Section-->
+        <section class="intro">
+            <h1>For forthcoming trips</h1>
+            <p>Our travel agency will provide the best service for you. Your safety is ours to protect. <br>
+            The best expresses and EV vans you'll only need in life. <br>
+            In the office, we have seasoned travelers. We have those who want every detail ironed out before they go and others who go with the flow. We understand. From giving personal advice before you depart to providing assistance when you are traveling, we are dedicated to making your journey as seamless as possible. Service is at the heart of everything we do and everything we are.</p><br>
+        </section>
+    </main>
+ 
+            <h2 class="section-title">🎉 !!! Package Time !!! 🎉</h2>
+ 
+            <!-- ================= NGWE SAUNG SECTION ================= -->
+            <div class="mega-package-section">
+                <div class="mega-title">Ngwe Saung Tier Packages</div>
+               
+                <div class="promo-banner">
+                    <h4>💦 Thingyan Festive Promotion!</h4>
+                    <p>Get a <strong>Free Tour</strong> around Ngwe Saung and an exclusive entry ticket to our beachfront party when you book the Friends Package! Also, for any group booking of 3 passengers staying 2+ nights, get 1 passenger completely free!</p>
+                </div>
+ 
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>Single Tier</h4>
+                        <p><strong>Includes:</strong> Yangon to Ngwe Saung ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">1 Night: 200,000 Ks<br>3 Nights: 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Couple Tier</h4>
+                        <p><strong>Includes:</strong> Yangon to Ngwe Saung ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">1 Night: 300,000 Ks<br>2 Nights: 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Family Tier (3-4 Pax)</h4>
+                        <p><strong>Includes:</strong> Yangon to Ngwe Saung ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">3 People (1N): 400,000 Ks<br>4 People (1N): 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Friends Tier (5+ Pax)</h4>
+                        <p><strong>Includes:</strong> Yangon to Ngwe Saung ride, hotel costs, roadside food, custom gift set.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">5-10 People:<br>700,000 Ks to 1,300,000 Ks</p>
+                    </div>
+                </div>
+ 
+                <div class="addons-box">
+                    <div class="addon-item">
+                        <h5>✨ Deluxe Package Upgrade</h5>
+                        <p>Includes a 7,000 Ks food voucher card, full breakfast-to-dinner catering services, and a private E-Bike rental for exploring.</p>
+                        <p style="font-weight: bold; margin-top: 5px;">+ 50,000 Ks / person</p>
+                    </div>
+                    <div class="addon-item">
+                        <h5>🏝️ Optional Activities & Excursions</h5>
+                        <p>• Premium 3-Islands Island Hopping Tour — 250,000 Ks for all islands</p>
+                        <p>• Single Island Selected Excursion — 150,000 Ks for single entry</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- ================= CHAUNG THAR SECTION ================= -->
+            <div class="mega-package-section">
+                <div class="mega-title">Chaung Thar Tier Packages</div>
+               
+                <div class="promo-banner">
+                    <h4>💦 Thingyan Festive Promotion!</h4>
+                    <p>Get a <strong>Free Tour</strong> around Ngwe Saung and an exclusive entry ticket to our beachfront party when you book the Friends Package! Also, for any group booking of 3 passengers staying 2+ nights, get 1 passenger completely free!</p>
+                </div>
+ 
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>Single Tier</h4>
+                        <p><strong>Includes:</strong> Yangon to Chaung Thar ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">1 Night: 200,000 Ks<br>3 Nights: 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Couple Tier</h4>
+                        <p><strong>Includes:</strong> Yangon to Chaung Thar ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">1 Night: 300,000 Ks<br>2 Nights: 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Family Tier (3-4 Pax)</h4>
+                        <p><strong>Includes:</strong> Yangon to Chaung Thar ride, hotel costs, food on the road.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">3 People (1N): 400,000 Ks<br>4 People (1N): 500,000 Ks</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Friends Tier (5+ Pax)</h4>
+                        <p><strong>Includes:</strong> Yangon to Chaung Thar ride, hotel costs, roadside food, custom gift set.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">5-10 People:<br>700,000 Ks to 1,300,000 Ks</p>
+                    </div>
+                </div>
+ 
+                <div class="addons-box">
+                    <div class="addon-item">
+                        <h5>✨ Deluxe Package Upgrade</h5>
+                        <p>Includes a 7,000 Ks food voucher card, full breakfast-to-dinner catering services, and a private E-Bike rental for exploring.</p>
+                        <p style="font-weight: bold; margin-top: 5px;">+ 50,000 Ks / person</p>
+                    </div>
+                    <div class="addon-item">
+                        <h5>🚣 Optional Activities & Excursions</h5>
+                        <p>• Local Area Sightseeing Tour — 20,000 Ks / person</p>
+                        <p>• Famous Island Snorkeling Trip — 200,000 Ks / person</p>
+                        <p>• Sea & Lake Combined Exploration — 50,000 Ks / person</p>
+                    </div>
+                </div>
+            </div>
+                        <!-- ================= NGAPALI SECTION ================= -->
+            <div class="mega-package-section">
+                <div class="mega-title">Ngapali Premium Tier Packages</div>
+               
+                <div class="promo-banner">
+                    <h4>💦 Luxury Coastal Promotion!</h4>
+                    <p>Experience Myanmar's premier beach getaway. Children under 5 can join completely free! Book for at least 5 people and get 1 traveler's package cost completely off!</p>
+                </div>
+ 
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>Standard Package</h4>
+                        <p><strong>Includes:</strong> Yangon to Ngapali round-trip tickets, hotel costs, and curated local sightseeing tour.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">2 Nights / 3 Days:<br>800,000 Ks per person</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Extended Stay Package</h4>
+                        <p><strong>Includes:</strong> Premium beachside hotel stay, full airport transfers, and seafood dinners on the shore.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">4 Nights / 5 Days:<br>1,450,000 Ks per person</p>
+                    </div>
+                </div>
+ 
+                <div class="addons-box">
+                    <div class="addon-item">
+                        <h5>✨ Deluxe Package Upgrade</h5>
+                        <p>Includes a complimentary speed boat riding excursion, all three gourmet meals of the day covered, and a private E-Bike rental.</p>
+                        <p style="font-weight: bold; margin-top: 5px;">+ 120,000 Ks / person</p>
+                    </div>
+                    <div class="addon-item">
+                        <h5>🚣 Optional Activities & Excursions</h5>
+                        <p>• Speed Boat Coastal Riding — 40,000 Ks / person</p>
+                        <p>• Premium Seafood Beachside Dinner Catering — 60,000 Ks / person</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- ================= NYAUNG OO PHEE ISLAND SECTION ================= -->
+            <div class="mega-package-section">
+                <div class="mega-title">Nyaung Oo Phee Island Luxury Packages</div>
+               
+                <div class="promo-banner">
+                    <h4>🏝️ Exclusive Island Getaway Promotion!</h4>
+                    <p>Prepare for a pristine paradise vacation! More people booking together = better custom promotions. Enjoy premium white-sand beach luxury on a private island escape.</p>
+                </div>
+ 
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>Island Eco-Luxury Package</h4>
+                        <p><strong>Includes:</strong> Private island hotel costs, round-trip car and boat transportation, and a guided tour around the island.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">3 Nights / 4 Days:<br>4,000,000 Ks per person</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Ultimate Island Week Package</h4>
+                        <p><strong>Includes:</strong> Oceanside villa accommodation, premium speedboat transport, and all-inclusive resort amenities.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">5 Nights / 6 Days:<br>6,800,000 Ks per person</p>
+                    </div>
+                </div>
+ 
+                <div class="addons-box">
+                    <div class="addon-item">
+                        <h5>✨ Deluxe Package Upgrade</h5>
+                        <p>Includes a spectacular live evening beachfront fire show, a continuous buffet covering all three meals of the day, and premium snorkeling gear.</p>
+                        <p style="font-weight: bold; margin-top: 5px;">+ 550,000 Ks / person</p>
+                    </div>
+                    <div class="addon-item">
+                        <h5>🐠 Optional Activities & Excursions</h5>
+                        <p>• Coral Reef Scuba Diving Experience — 150,000 Ks / person</p>
+                        <p>• Private Island Hopping Speedboat Tour — 300,000 Ks / group</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- ================= MAUNG MAGAN SECTION ================= -->
+            <div class="mega-package-section">
+                <div class="mega-title">Maung Magan Cozy Tier Packages</div>
+               
+                <div class="promo-banner">
+                    <h4>🌊 Historic Coastal Budget Promotion!</h4>
+                    <p>A beautiful, laid-back beach retreat near Dawei city. Incredibly budget-friendly! Bring a friend group of 5 or more and get a free seafood snack box for the road.</p>
+                </div>
+ 
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>Standard Getaway Package</h4>
+                        <p><strong>Includes:</strong> Yangon to Maung Magan round-trip tickets, comfortable local hotel accommodation, and full swimming pool access.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">1 Night / 2 Days:<br>100,000 Ks per person</p>
+                    </div>
+                    <div class="sub-card">
+                        <h4>Weekend Relaxation Package</h4>
+                        <p><strong>Includes:</strong> Expanded hotel stay with pool access, Yangon highway coach tickets, and traditional breakfast options.</p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #3E3630;">2 Nights / 3 Days:<br>180,000 Ks per person</p>
+                    </div>
+                </div>
+ 
+                <div class="addons-box">
+                    <div class="addon-item">
+                        <h5>✨ Deluxe Package Upgrade</h5>
+                        <p>Includes a 7,000 Ks food card for authentic local beachfront dining stalls, breakfast-to-dinner catering, and a 24-hour motorbike rental.</p>
+                        <p style="font-weight: bold; margin-top: 5px;">+ 35,000 Ks / person</p>
+                    </div>
+                    <div class="addon-item">
+                        <h5>🛵 Optional Activities & Excursions</h5>
+                        <p>• Dawei Historic City Highlights Tour — 20,000 Ks / person</p>
+                        <p>• Beachside Seafood Dinner Feast Access — 30,000 Ks / person</p>
+                    </div>
+                </div>
+            </div>
+ 
+        </main>
+    </div> <!-- Close page-layout -->
+ 
+ 
+    <!--Footer-->
+    <footer>
+    <p> ✈︎ Ocean Paradise ✈︎ </p>
+    <p> ✉︎ Contact: <a href="https://www.gmail/com">TBOMagency@gmail.com</a></p>
+    <p> ❏ Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

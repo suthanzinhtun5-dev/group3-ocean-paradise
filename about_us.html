@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Paradise - Destinations</title>
+    <link rel="icon" href="Images/images-removebg-preview.ico" type="image/ico">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            line-height: 30px;
+        }
+        header{
+            background-color: white;
+            color: #8ba9bd;
+            text-align: center;
+            padding: 20px;
+            font-size: 25px;
+        }
+        header img{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+        header h1{
+            display: inline-block;
+            vertical-align: middle;
+            font-family: ITC ;
+            margin-left:15px;
+        }
+        @font-face {
+            font-family: ITC ;
+            src: url(fonts/Share\ Dong.ttf)
+        }
+        @font-face {
+            font-family: FOOL ;
+            src: url(fonts/Fool\ For\ Love\ -\ TTF.ttf);
+        }
+        @font-face {
+            font-family: COOL ;
+            src: url(fonts/Nexa-Heavy.ttf);
+        }
+        @font-face {
+            font-family: CUL ;
+            src: url(fonts/coolvetica\ rg.ttf);
+        }
+        @font-face {
+            font-family: NEV;
+            src: url(fonts/Nexa-ExtraLight.ttf);
+        }
+        /*nav links*/
+        nav{
+            background-color: #c0ddda ;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a{
+            text-decoration: none;
+            color: #3e3630;
+            padding: 10px;
+            font-weight: bold;
+            font-family: FOOL ;
+        }
+        nav a:hover, .intro a:hover{
+            background-color:rgb(119, 161, 186);
+            color: whitesmoke;
+            border-radius: 5px;
+        }
+        /*footer*/
+        footer{
+            background-color: #FFD166 ;
+            color: #3E3630;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-family: CUL;
+        }
+        footer a{
+            color: blue;
+            font-family: NEV;
+        }
+        body{
+            line-height: 30px;
+        }
+        /*main*/
+        main{
+            width: 75%;
+            margin: 30px auto;/*top-bottom, horizontally centered*/
+        }
+        section h1{
+            color: rgb(37, 136, 190);
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: COOL ;
+        }
+        .intro{
+            background: linear-gradient(to top, #f1f1f1 , #c0ddda  );
+            color: rgb(80, 79, 79);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 10px;
+            font-family: CUL ;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+        .intro a{
+            background-color: #A79A8A;
+            text-decoration: none;
+            border-radius: 5px;
+            color: paleturquoise;
+            padding: 10px;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        section{
+            margin-top: 30px;
+        }
+ 
+        .section-title {
+            text-align: center;
+            font-family: COOL ;
+            color: rgb(37, 136, 190);
+            margin: 40px 0 20px 0;
+            font-size: 2rem;
+        }
+ 
+        section {
+            margin-top: 30px;
+        }
+ 
+        .team-grid {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .team-card {
+            width: 30%;
+            min-width: 260px;
+            margin: 15px;
+            display: inline-block;
+            vertical-align: top;
+            background: #F7FBFE  ;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.15);
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+        .team-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .team-info {
+            padding: 20px;
+        }
+        .team-info h3 {
+            font-family: COOL ;
+            color: navy;
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+        .team-info h4 {
+            font-family: CUL ;
+            color: #3e3630;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 900px) {
+            .page-layout { flex-direction: column; }
+            nav { width: 100%; min-width: 100%; position: relative; top: 0; }
+            .team-card { width: 100%; margin: 15px 0; }
+        }
+ 
+        .team-info p {
+            font-family: NEV ;
+            text-decoration: bold;
+            font-size: 0.9rem;
+            color: #3E3630 ;
+            line-height: 1.5;
+            background-color: #c0d9dd;
+            border-radius: 10px;
+            padding: 10px;
+           
+            min-height: 120px;
+            text-align: justify;
+        }
+       
+        /* --- Hanging Sign-Off Card --- */
+            .sign-off-card {
+                position: relative;
+                background: linear-gradient(135deg, #FFFDF3, #8ba9bd);
+                border: 2px solid #1D2A44;
+                border-radius: 12px;
+                padding: 35px 25px;
+                text-align: center;
+                max-width: 800px;
+                margin: 60px auto 30px auto; /* Extra top margin leaves room for the hanging ropes */
+                box-shadow: 0 12px 25px rgba(29, 42, 68, 0.15);
+               
+                /* Makes the card swing gently from the top center */
+                transform-origin: top center;
+                animation: gentleSwing 4s ease-in-out infinite alternate;
+            }
+ 
+            /* Creates the two hanging "strings" on the left and right */
+            .sign-off-card::before,
+            .sign-off-card::after {
+                content: "";
+                position: absolute;
+                top: -35px;
+                width: 4px;
+                height: 35px;
+                background-color: #1D2A44;
+            }
+ 
+            .sign-off-card::before {
+                left: 20%; /* Left rope position */
+            }
+ 
+            .sign-off-card::after {
+                right: 20%; /* Right rope position */
+            }
+ 
+            /* Gentle swaying animation */
+            @keyframes gentleSwing {
+                0% { transform: rotate(-1.5deg); }
+                100% { transform: rotate(1.5deg); }
+            }
+ 
+            /* Keep your existing text styles inside the card */
+            .sign-off-card h2 {
+                font-family: COOL;
+                color: #0096B1;
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+            }
+ 
+            .sign-off-card p {
+                font-family: CUL;
+                color: #1D2A44;
+                font-size: 1rem;
+                line-height: 1.6;
+                max-width: 650px;
+                margin: 0 auto 15px auto;
+            }
+ 
+           
+ 
+    </style>
+</head>
+<body>
+ 
+    <nav>
+        <p></p>
+    </nav>
+   
+    <!--header-->
+    <header>
+        <img src="Images/express.jpg" Logo>
+        <h1>About Us;</h1>
+    </header>
+   
+    <!--Navigation-->
+    <nav>
+        <a href="Ocean_Paradise.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="packages.html">Trip Packages</a>
+        <a href="service.html">Service Center</a>
+        <a href="about_us.html">About Us</a>
+    </nav>
+ 
+    <!-- Main Content Area (Right Side) -->
+        <main>    
+            <!-- Intro Section -->
+            <section class="intro">
+                <h1>Our Mission</h1>
+                <p>The Blues Of Myanmar is your comprehensive marketplace for active holidays in Myanmar, showcasing hundreds of tours for the adventurous vacationer, including bike and boat tours, bike tours, hiking adventures, small ship cruises, and multi-adventure experiences! Offering a diverse portfolio, we have tours to fit any budget, from luxury to value, and tours to suit any interest, including history, culture, and gastronomy. Custom-made tours are possible as well!</p>
+            </section>
+ 
+                        <!-- Meet Our Team Profiles Section -->
+            <h2 class="section-title">Meet Our Founders</h2>
+           
+            <div class="team-grid">
+               
+                <!-- Member 1: Aeindray Myat Su Mon -->
+                <div class="team-card">
+                    <img src="Images/Mona 2.jpg" alt="Aeindray Myat Su Mon Profile Picture">
+                    <div class="team-info">
+                        <h3>Aeindray Myat Su Mon</h3>
+                        <h4>Managing Director / Travel Coordinator (Mona)</h4>
+                        <p>Mona is the face of the team! She oversees our general agency travel visions, maps out custom routes, and makes sure your overall trip management runs smoothly from start to finish.</p>
+                    </div>
+                </div>
+ 
+                <!-- Member 2: Shin Thant Ko Ko -->
+                <div class="team-card">
+                    <img src="Images/Shin thant 1.jpg" alt="Shin Thant Ko Ko Profile Picture">
+                    <div class="team-info">
+                        <h3>Shin Thant Ko Ko</h3>
+                        <h4>Head of Luxury Packages &amp; Island Tours (Eli)</h4>
+                        <p>Eli customizes high-end coastal itineraries, premium beach resort bookings, and island hopping ventures across Nyaung Oo Phee and premium Ngapali destinations. Your relaxation is in her hands!</p>
+                    </div>
+                </div>
+ 
+                <!-- Member 3: Hsu Thansin Htun -->
+                <div class="team-card">
+                    <img src="Images/Hsu Thansin 1.png" alt="Hsu Thansin Htun Profile Picture">
+                    <div class="team-info">
+                        <h3>Hsu Thansin Htun</h3>
+                        <h4>Transportation Operations Manager (Eliza)</h4>
+                        <p>Hsu is in complete charge of all transit. She keeps our highway express buses running on schedule and manages our premium eco-friendly EV van fleet leaving Yangon. No trip is complete without her!</p>
+                    </div>
+                </div>
+ 
+            </div> <!-- Close team-grid -->
+ 
+        </main>
+    </div> <!-- Close page-layout -->
+ 
+        <section class="sign-off-card">
+            <h2>Have a safe and nice trip!</h2>
+            <p>From organizing your express bus schedules to handpicking your beach resorts, our team is dedicated to your safety and happiness. Pack your favorite sunglasses, grab your beach towel, and let us handle the rest. See you on the coast!</p>
+        </section>
+ 
+ 
+    <!--Footer-->
+    <footer>
+    <p> ✈︎ Ocean Paradise ✈︎ </p>
+    <p> ✉︎ Contact: <a href="https://www.gmail/com">OceanParadise2026agency@gmail.com</a></p>
+    <p> ❏ Copyright &copy; 2026 | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
